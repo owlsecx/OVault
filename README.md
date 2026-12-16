@@ -18,20 +18,20 @@
 
 ## 📌 Overview
 
-
-OVault is an offline, read-only HashiCorp Vault configuration auditor that parses HCL and JSON server configuration with stdlib-only parsers. It evaluates listener TLS, storage backend security, seal/auto-unseal settings, audit-device coverage, telemetry exposure and cluster communication. Findings are mapped to CWE and MITRE ATT&CK, scored and graded, and exported as TXT, Markdown, JSON, CSV or SARIF.
+OVault is an offline desktop password manager. Entries are kept in a local vault encrypted with AES-256-GCM, with the key derived from your master password using Argon2id (or PBKDF2 as a fallback). It includes a password generator, TOTP codes, password history, a vault security audit, automatic backups, auto-lock and clipboard clearing, and encrypted export and import. Nothing leaves your machine.
 
 ---
 
 ## ✨ Features
 
-
-- HCL and JSON Vault config parsers (listener, storage, seal, telemetry, service_registration stanzas)
-- Listener TLS checks: tls_disable, tls_min_version, cipher suites, client-cert auth and address binding
-- Storage backend review (raft/consul/file) with TLS-to-backend and path-permission checks
-- Seal / auto-unseal configuration, disable_mlock and audit-device coverage gaps
-- API/cluster address exposure, UI enablement, telemetry endpoint and raw/pprof debug exposure
-- CWE+ATT&CK mapping, offline --root trees, score/grade and TXT/MD/JSON/CSV/SARIF export
+- AES-256-GCM encryption with an Argon2id / PBKDF2 key derivation
+- Password generator and TOTP code support
+- Password history and favourites for each entry
+- Vault security audit for weak, reused and old passwords
+- Auto-lock after idle time and automatic clipboard clearing
+- Automatic vault backups and change of master password
+- Encrypted export and import (with a separate export password) and CSV export
+- Keyboard shortcuts (Ctrl+N new, Ctrl+E edit, Ctrl+C copy password, Ctrl+U copy user) and an offline --self-test
 
 ---
 
@@ -39,18 +39,15 @@ OVault is an offline, read-only HashiCorp Vault configuration auditor that parse
 
 - **Linux**
 - **No Python installation needed** — runs as a standalone executable
+- A graphical desktop session (X11 or Wayland)
 
 ---
 
 ## 🚀 Usage
 
-
 ```bash
-./OVault --scan -f sarif -o vault.sarif
-./OVault --config /etc/vault.d/vault.hcl --min-severity medium
-./OVault -r /mnt/image --fail-on high --json
-./OVault --demo
-./OVault --help
+./OVault
+./OVault --self-test
 ```
 
 ---
