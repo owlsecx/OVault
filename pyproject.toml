@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovault"
+version = "1.0"
+description = "OVault is an offline desktop password manager. Entries are kept in a local vault encrypted with AES-256-GCM, with the key derived from your master password using Argon2id (or PBKDF2 as a fallback)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ['vault', 'security', 'owlsec']
+classifiers = [
+    "Environment :: X11 Applications",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "cryptography",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OVault = "ovault.entry_point:main"
+
+[tool.setuptools]
+packages = ["ovault"]

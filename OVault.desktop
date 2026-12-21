@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OVault
+GenericName=Secure Password Vault
+Comment=AES-256-GCM local password vault with generator, TOTP and security audit (no credential theft)
+Exec=/usr/bin/OVault
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OPass;
+Keywords=OVault;owlsec;password;vault;aes;OPass;
+StartupNotify=true
