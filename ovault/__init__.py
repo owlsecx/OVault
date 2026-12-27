@@ -6,7 +6,7 @@
 #              credential management and advanced security
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.0
+#  Version   : v2.0.0
 #  Year      : 2026
 # ============================================================
 #

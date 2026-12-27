@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovault"
-version = "1.0"
+version = "2.0.0"
 description = "OVault is an offline desktop password manager. Entries are kept in a local vault encrypted with AES-256-GCM, with the key derived from your master password using Argon2id (or PBKDF2 as a fallback)."
 readme = "README.md"
 requires-python = ">=3.8"

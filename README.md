@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
@@ -31,6 +31,7 @@ OVault is an offline desktop password manager. Entries are kept in a local vault
 - Auto-lock after idle time and automatic clipboard clearing
 - Automatic vault backups and change of master password
 - Encrypted export and import (with a separate export password) and CSV export
+- **Import from CSV** — bring entries in from a Chrome, Firefox, Bitwarden, KeePass, LastPass or 1Password CSV export
 - Keyboard shortcuts (Ctrl+N new, Ctrl+E edit, Ctrl+C copy password, Ctrl+U copy user) and an offline --self-test
 
 ---

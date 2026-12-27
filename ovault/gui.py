@@ -231,6 +231,7 @@ class VaultGUI(tk.Tk):
             ("🔍  Security Audit",       OR, self._show_audit),
             ("📤  Export Encrypted",     DM, self._export_vault),
             ("📥  Import Encrypted",     DM, self._import_vault),
+            ("📑  Import CSV",           DM, self._import_csv),
             ("📄  Export CSV (unsafe!)", RD, self._export_csv),
             ("🔑  Change Master PW",     MG, self._change_master),
             ("🔒  Lock Vault",           OR, self._do_lock),
@@ -887,6 +888,31 @@ class VaultGUI(tk.Tk):
         except Exception as exc:
             self._set_status(f"Import error: {exc}", RD)
             log.exception("Import failed")
+        self._reset_idle()
+
+    def _import_csv(self, *_):
+        fn = filedialog.askopenfilename(
+            title="Import CSV (browser / other password manager export)",
+            filetypes=[("CSV files", "*.csv"), ("All", "*.*")])
+        if not fn:
+            return
+        try:
+            imported, skipped = self._vault.import_csv(fn)
+            self._refresh_list()
+            msg = f"✔  Imported {imported} entries"
+            if skipped:
+                msg += f" ({skipped} skipped)"
+            self._set_status(msg, GR)
+            if imported:
+                messagebox.showinfo(
+                    "OVault — CSV Import",
+                    f"Imported {imported} entries from {Path(fn).name}.\n"
+                    f"{skipped} row(s) skipped.\n\n"
+                    "Tip: delete the plain-text CSV now — it holds your passwords.",
+                    parent=self)
+        except Exception as exc:
+            self._set_status(f"CSV import error: {exc}", RD)
+            log.exception("CSV import failed")
         self._reset_idle()
 
     def _export_csv(self, *_):

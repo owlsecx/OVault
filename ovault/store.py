@@ -231,3 +231,73 @@ class VaultStore:
             w.writeheader()
             w.writerows(self._entries)
         log.warning("Plain-text CSV export to %s", path)
+
+    # Header synonyms for importing CSV exports from other managers / browsers.
+    _CSV_FIELD_MAP = {
+        "title":    ("title", "name", "account", "account name", "entry", "item"),
+        "username": ("username", "login name", "login_username", "user", "login", "user name"),
+        "password": ("password", "login_password", "pass", "pwd"),
+        "url":      ("url", "urls", "web site", "website", "login_uri", "login uri", "uri", "site"),
+        "email":    ("email", "e-mail", "mail"),
+        "notes":    ("notes", "comments", "extra", "memo", "comment", "note"),
+        "totp":     ("totp", "login_totp", "otpauth", "otp", "one-time password", "2fa"),
+        "category": ("category", "grouping", "folder", "group", "type", "tags", "collection"),
+    }
+
+    @classmethod
+    def _csv_header_index(cls, header: List[str]) -> Dict[str, int]:
+        norm = [h.strip().lower() for h in header]
+        idx: Dict[str, int] = {}
+        for field, names in cls._CSV_FIELD_MAP.items():
+            for n in names:
+                if n in norm:
+                    idx[field] = norm.index(n)
+                    break
+        return idx
+
+    def import_csv(self, path: str):
+        """
+        Import entries from a CSV exported by a browser or another password
+        manager (Chrome, Firefox, Bitwarden, KeePass, LastPass, 1Password, …).
+        Returns (imported, skipped). Requires an unlocked vault.
+        """
+        if not self.unlocked:
+            raise RuntimeError("vault is locked")
+        import csv
+        with open(path, newline="", encoding="utf-8", errors="ignore") as f:
+            reader = csv.reader(f)
+            try:
+                header = next(reader)
+            except StopIteration:
+                return 0, 0
+            idx = self._csv_header_index(header)
+            if "password" not in idx and "username" not in idx and "title" not in idx:
+                raise ValueError("unrecognised CSV header — no title/username/password column found")
+            imported = skipped = 0
+
+            def cell(row: List[str], field: str) -> str:
+                i = idx.get(field)
+                return row[i].strip() if i is not None and i < len(row) else ""
+
+            for row in reader:
+                if not row or not any(c.strip() for c in row):
+                    continue
+                title = cell(row, "title") or cell(row, "url") or cell(row, "username")
+                password = cell(row, "password")
+                username = cell(row, "username")
+                if not (title or password or username):
+                    skipped += 1
+                    continue
+                self.add({
+                    "title":    title or "Imported",
+                    "username": username,
+                    "password": password,
+                    "url":      cell(row, "url"),
+                    "email":    cell(row, "email"),
+                    "notes":    cell(row, "notes"),
+                    "totp":     cell(row, "totp"),
+                    "category": cell(row, "category") or "Login",
+                })
+                imported += 1
+        log.info("Imported %d entries from CSV %s (%d skipped)", imported, path, skipped)
+        return imported, skipped

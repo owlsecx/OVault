@@ -28,7 +28,7 @@ FONT_SMALL  = ("Consolas", 8)
 FONT_TITLE  = ("Consolas", 11, "bold")
 
 TOOL_NAME    = "OVault"
-VERSION      = "v1.0"
+VERSION      = "v2.0.0"
 DEV          = "khaled.s.haddad"
 SITE         = "owlsec.org"
 YEAR         = "2026"
