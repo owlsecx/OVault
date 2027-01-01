@@ -2,7 +2,6 @@
 
 from .deps import HAVE_CRYPTO, Path, argparse, os, platform, shutil, sys
 from .constants import log
-from .gui import VaultGUI
 from .password_utils import PwUtil
 from .ui import VERSION
 
@@ -13,6 +12,7 @@ from .ui import VERSION
 def main():
     _ap = argparse.ArgumentParser(prog='OVault')
     _ap.add_argument('--self-test', action='store_true')
+    _ap.add_argument('-V', '--version', action='version', version='OVault 2.0.0')
     _args, _ = _ap.parse_known_args()
     if _args.self_test:
         raise SystemExit(run_self_test())
@@ -23,7 +23,15 @@ def main():
         return
     log.info("OVault %s starting (Python %s, %s)",
              VERSION, __import__("sys").version.split()[0], platform.system())
-    app = VaultGUI()
+    try:
+        import tkinter
+        from .gui import VaultGUI
+    except ImportError as e:
+        raise SystemExit(f'OVault: cannot open the window, tkinter/X11 libraries are required ({e})')
+    try:
+        app = VaultGUI()
+    except tkinter.TclError as e:
+        raise SystemExit(f'OVault: cannot open the window, a desktop session is required ({e})')
     app.mainloop()
 
 

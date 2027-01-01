@@ -34,8 +34,16 @@
 # ============================================================
 
 import argparse
-import tkinter as tk
-from tkinter import ttk, scrolledtext, filedialog, messagebox, simpledialog
+try:
+    import tkinter as tk
+    from tkinter import ttk, scrolledtext, filedialog, messagebox, simpledialog
+except ImportError:
+    tk = None
+    ttk = None
+    scrolledtext = None
+    filedialog = None
+    messagebox = None
+    simpledialog = None
 import sys, os, json, math, hashlib, base64, secrets, string, re
 import threading, time, struct, hmac, shutil, logging, platform
 from datetime import datetime, timedelta
@@ -72,6 +80,6 @@ try:
     import pystray
     from PIL import Image as PILImage, ImageDraw
     HAVE_TRAY = True
-except ImportError:
+except Exception:
     HAVE_TRAY = False
     pystray = PILImage = ImageDraw = None

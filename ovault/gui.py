@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 
 from .deps import HAVE_ARGON2, HAVE_CRYPTO, HAVE_PYOTP, Optional, Path, datetime, filedialog, messagebox, platform, scrolledtext, simpledialog, suppress, threading, tk, ttk
